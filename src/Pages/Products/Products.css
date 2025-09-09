@@ -1,0 +1,149 @@
+.products {
+  width: 100%;
+  height: calc(100vh - 60px);
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 30px; /* Reduced gap for a tighter, modern grid */
+  padding: 20px;
+  overflow: hidden;
+  overflow-y: auto;
+  background: #f9f9f9; /* Light background for a clean, modern look */
+  font-family: 'Inter', sans-serif; /* Consistent with Cart.css */
+  scrollbar-width: thin; /* Modern scrollbar styling */
+  scrollbar-color: #ff6f00 #e0e0e0; /* Orange scrollbar for theme */
+}
+
+/* Custom Scrollbar for Webkit Browsers */
+.products::-webkit-scrollbar {
+  width: 8px;
+}
+
+.products::-webkit-scrollbar-track {
+  background: #e0e0e0;
+  border-radius: 4px;
+}
+
+.products::-webkit-scrollbar-thumb {
+  background: #ff6f00; /* Fast-food orange */
+  border-radius: 4px;
+}
+
+.products::-webkit-scrollbar-thumb:hover {
+  background: #e65c00; /* Darker shade on hover */
+}
+
+/* Product Card (assuming Product component renders individual cards) */
+.product {
+  width: calc(25% - 22.5px); /* 4 cards per row with gap */
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product:hover {
+  transform: translateY(-5px); /* Subtle lift effect */
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Product Image */
+.product img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover; /* Ensure images fill the space nicely */
+  border-bottom: 2px solid #ff6f00; /* Orange accent */
+}
+
+/* Product Content */
+.product__content {
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Product Name */
+.product__content h3 {
+  font-size: 18px;
+  font-weight: 600;
+  color: #333;
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Product Description */
+.product__content p {
+  font-size: 14px;
+  color: #666;
+  margin: 0;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2; /* Limit to 2 lines */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Product Price */
+.product__content span {
+  font-size: 16px;
+  font-weight: 600;
+  color: #d32f2f; /* Red for price, consistent with Cart.css */
+}
+
+/* Product Button */
+.product__content button {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  background: #ff6f00; /* Fast-food orange */
+  color: #fff;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.product__content button:hover {
+  background: #e65c00; /* Darker orange on hover */
+  transform: scale(1.02);
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .product {
+    width: calc(33.33% - 20px); /* 3 cards per row */
+  }
+}
+
+@media (max-width: 768px) {
+  .product {
+    width: calc(50% - 15px); /* 2 cards per row */
+  }
+}
+
+@media (max-width: 480px) {
+  .product {
+    width: 100%; /* 1 card per row */
+  }
+  .product img {
+    height: 150px; /* Smaller image height for mobile */
+  }
+  .product__content h3 {
+    font-size: 16px;
+  }
+  .product__content p {
+    font-size: 13px;
+  }
+  .product__content span {
+    font-size: 14px;
+  }
+  .product__content button {
+    font-size: 14px;
+    padding: 8px;
+  }
+}
